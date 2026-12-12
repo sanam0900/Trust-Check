@@ -646,7 +646,7 @@
 
   <div class="p-nav">
     <span class="p-logo">TrustCheck</span>
-    <span class="p-counter" id="p-counter">1 / 9</span>
+    <span class="p-counter" id="p-counter">1 / 10</span>
     <button class="p-exit" onclick="exitPresent()">✕ Exit</button>
   </div>
 
@@ -713,6 +713,35 @@
         </div>
       </div>
       <div class="p-insight">Qwen3 says "Mumbai" in all 5 samples — consistently wrong. SelfCheck flags the <em>correct</em> answer as hallucinated. Evidence NLI correctly detects both using the knowledge paragraph.</div>
+    </div>
+
+    <div class="p-slide">
+      <div class="p-eyebrow">Live Demo · 1 min</div>
+      <h2 class="p-h2">TrustCheck<br>in Action</h2>
+      <p class="p-sub">The full pipeline running end-to-end — input a question, retrieve knowledge, score with Evidence NLI, sample with Qwen3, score with SelfCheck.</p>
+      <div class="p-cards" style="grid-template-columns:repeat(2,1fr); margin-top:1.5rem;">
+        <div class="p-card">
+          <div class="p-card-num">Step 1</div>
+          <h3>Input Question</h3>
+          <p>"The Oberoi family is part of a hotel company that has a head office in what city?"</p>
+        </div>
+        <div class="p-card">
+          <div class="p-card-num">Step 2</div>
+          <h3>Retrieve Knowledge</h3>
+          <p>HaluEval paragraph: "The Oberoi Group is a hotel company with its head office in <strong style="color:var(--accent)">Delhi</strong>."</p>
+        </div>
+        <div class="p-card">
+          <div class="p-card-num">Step 3</div>
+          <h3>Evidence NLI Score</h3>
+          <p>DeBERTa-v3 scores the claim against the paragraph.<br>Correct claim → Entailment (0.002 unsupported).<br>Hallucinated claim → Contradiction (1.000 unsupported).</p>
+        </div>
+        <div class="p-card">
+          <div class="p-card-num">Step 4</div>
+          <h3>SelfCheck Score</h3>
+          <p>Qwen3 sampled 5× — all say "Mumbai". Correct "Delhi" claim flagged as inconsistent (0.999). Limitation exposed: consistency ≠ correctness.</p>
+        </div>
+      </div>
+      <div class="p-insight" style="margin-top:1rem;">Demo notebook: <strong style="color:var(--accent)">TrustCheck_Sanam_Revision_v2.ipynb</strong> · Section L — runnable end-to-end on Google Colab.</div>
     </div>
 
     <div class="p-slide">
