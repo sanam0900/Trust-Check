@@ -743,16 +743,6 @@
           </div>
         </div>
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin-top:0.8rem;">
-        <div>
-          <div class="p-card-num" style="margin-bottom:0.4rem;">Evidence NLI output — Section D</div>
-          <img src="delhi.png" alt="DeBERTa NLI scores for Delhi and Mumbai" style="width:100%; border-radius:8px; border:1px solid var(--border);">
-        </div>
-        <div>
-          <div class="p-card-num" style="margin-bottom:0.4rem;">SelfCheck failure — Qwen says Mumbai 6×</div>
-          <img src="mumbai.png" alt="Qwen saying Mumbai 5 times" style="width:100%; border-radius:8px; border:1px solid var(--border);">
-        </div>
-      </div>
       <div class="p-insight" style="margin-top:0.8rem;">NLI correctly detects both. SelfCheck flags Delhi (correct) as hallucinated — Qwen said Mumbai all 5 times, so Delhi looks inconsistent. <strong style="color:var(--danger)">Consistency ≠ Correctness.</strong></div>
       <div class="p-notes"><ul>
         <li>Evidence NLI: Delhi gets Entailment (0.998) ✓ — knowledge directly supports the claim</li>
