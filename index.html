@@ -669,7 +669,7 @@
       <h1 class="p-h1">Detecting<br>Hallucinations<br>in LLMs</h1>
       <p class="p-sub">Combining Evidence NLI and SelfCheckNLI to flag factually incorrect outputs — no fine-tuning required.</p>
       <div class="p-meta"><strong>Sanam Preet Singh</strong> · IY1GIG · Supervisor: <strong>Mohammed Al-Radhi</strong> · BME VIK TMIT</div>
-      <div class="p-notes">My project is called TrustCheck — it detects hallucinations in LLMs, meaning when a model gives a confident but factually wrong answer. I worked on this under Prof Mohammed Al-Radhi this semester.</div>
+      <div class="p-notes">"Good morning. My name is Sanam Preet Singh, student number IY1GIG. My project this semester is called TrustCheck — it's a system that detects hallucinations in large language models. A hallucination means when an AI gives a confident answer that is factually wrong. I worked on this under the supervision of Prof Mohammed Al-Radhi. The project took two main directions — one using external knowledge to check the claim, and one using the model's own consistency to detect uncertainty. I'll walk you through both in the next 10 minutes."</div>
     </div>
 
     <div class="p-slide">
@@ -681,13 +681,7 @@
         <div class="p-card"><div class="p-card-num">02 · Internal</div><h3>SelfCheckNLI</h3><p>Sample the model multiple times. If it gives inconsistent answers, it is likely hallucinating. No external knowledge needed.</p></div>
         <div class="p-card"><div class="p-card-num">03 · Combined</div><h3>TrustCheck</h3><p>Each method fails in different situations. Plan for Project Lab 2: combine both so when one is unsure, the other compensates.</p></div>
       </div>
-      <div class="p-notes"><ul>
-        <li>LLMs like GPT or Qwen generate very fluent text — but they sometimes state wrong facts with full confidence. This is called hallucination.</li>
-        <li>My project, TrustCheck, automatically detects these wrong outputs using two separate methods.</li>
-        <li>Method 1 — Evidence NLI: we compare the claim against a knowledge paragraph using a text classification model. If the knowledge contradicts the claim, it's likely hallucinated.</li>
-        <li>Method 2 — SelfCheck: we ask the model the same question 5 times. If its answers are inconsistent, it probably doesn't know — meaning it may be hallucinating.</li>
-        <li>Future plan: combine both — use NLI when knowledge is available, fall back to SelfCheck when it's not.</li>
-      </ul></div>
+      <div class="p-notes">"The problem I'm solving is this: large language models like GPT or Qwen generate very fluent, confident text — but they sometimes state completely wrong facts. This is dangerous in real applications like medicine or law where wrong information causes real harm. My project, TrustCheck, automatically detects these wrong outputs. I tested two approaches. The first is Evidence NLI — we take the claim and compare it to a knowledge paragraph using a text classification model. If the knowledge contradicts the claim, it's likely hallucinated. The second is SelfCheck — we ask the model the same question 5 times. If the answers are inconsistent, the model is uncertain and probably hallucinating. The long-term goal is to combine both methods into one robust system."</div>
     </div>
 
     <div class="p-slide">
@@ -699,13 +693,7 @@
         <div class="p-card"><div class="p-card-num">Model 1</div><h3>DeBERTa-v3 NLI</h3><p>Fine-tuned on MNLI, FEVER, ANLI. Unsupported = P(neutral) + P(contradiction) against knowledge paragraph.</p></div>
         <div class="p-card"><div class="p-card-num">Model 2</div><h3>Qwen3 + SelfCheck</h3><p>Qwen3-1.7B &amp; 4B generate 5 responses per question. SelfCheckGPT NLI scores consistency across samples.</p></div>
       </div>
-      <div class="p-notes"><ul>
-        <li>The dataset I used is HaluEval QA — it has 10,000 questions, each with one correct answer and one hallucinated answer, plus a knowledge paragraph.</li>
-        <li>I took 30 questions, which gives 60 claims total — 30 correct, 30 hallucinated. I manually rewrote each answer as a full statement like "The Oberoi Group has its head office in Delhi."</li>
-        <li>For Evidence NLI, I used DeBERTa-v3 — a pre-trained text classification model fine-tuned to detect entailment, neutral, and contradiction. It was trained on 3 public datasets (MNLI, FEVER, ANLI), not on HaluEval, so this is a zero-shot evaluation.</li>
-        <li>For SelfCheck, I used Qwen3 — a small open-source LLM. I ran it on my MacBook locally. I generated 5 responses per question and checked how consistent they were.</li>
-        <li>AUROC is the main metric — it measures how well the model separates correct from hallucinated answers. 0.5 means random, 1.0 means perfect.</li>
-      </ul></div>
+      <div class="p-notes">"For the dataset, I used HaluEval QA — a benchmark with 10,000 questions, each with one correct answer and one hallucinated answer, plus a knowledge paragraph. I sampled 30 questions, giving me 60 claims total — 30 correct, 30 hallucinated. I manually rewrote each answer as a full declarative sentence — for example: 'The Oberoi Group has its head office in Delhi.' This is called claim construction and it's necessary for NLI to work properly. For Evidence NLI, I used DeBERTa-v3 — a pre-trained model fine-tuned on three public datasets: MNLI, FEVER, and ANLI. It was never trained on HaluEval, so this is a zero-shot test. For SelfCheck, I used Qwen3 — a small open-source LLM that I ran locally on my MacBook. I generated 5 responses per question and measured their consistency. The main evaluation metric is AUROC — it measures how well the model separates correct from hallucinated claims. 0.5 means random, 1.0 means perfect."</div>
     </div>
 
     <div class="p-slide">
@@ -742,6 +730,7 @@
       <img src="delhi.png" alt="DeBERTa NLI scores for Delhi and Mumbai" style="width:100%; margin-top:1rem; border-radius:8px; border:1px solid var(--border);">
       <div class="p-insight">Qwen3 says "Mumbai" in all 5 samples — consistently wrong. SelfCheck flags the <em>correct</em> answer as hallucinated. Evidence NLI correctly detects both using the knowledge paragraph.</div>
       <img src="mumbai.png" alt="Qwen saying Mumbai 5 times" style="width:100%; margin-top:1rem; border-radius:8px; border:1px solid var(--border);">
+      <div class="p-notes">"Let me show you a concrete example. The question is: the Oberoi family's hotel company — where is the head office? The knowledge paragraph says Delhi. So the correct claim is 'The Oberoi Group has its head office in Delhi.' The hallucinated claim is 'The Oberoi family's hotel company is based in Mumbai.' Now look at what Evidence NLI does — you can see in the screenshot: for Delhi, it gives entailment, score 0.998. For Mumbai, it gives contradiction, score 0.999. Perfect — it got both right. Now look at SelfCheck — I asked Qwen3 the same question 5 times. You can see in the second screenshot: Qwen says Mumbai every single time. It's consistently wrong. So SelfCheck sees that the correct answer Delhi is inconsistent with Qwen's 5 samples, and it flags Delhi as hallucinated. The actual hallucination Mumbai looks consistent, so it passes. SelfCheck got it completely backwards. This is the core failure I discovered — consistency does not mean correctness."</div>
     </div>
 
     <div class="p-slide">
@@ -763,6 +752,7 @@
         <img src="l6_results.png" alt="AUROC comparison results" style="width:100%; border-radius:8px; border:1px solid var(--border);">
       </div>
       <div class="p-insight" style="margin-top:1rem;">Demo notebook: <strong style="color:var(--accent)">TrustCheck_Sanam_Revision_v2.ipynb</strong> · Section D &amp; M — runnable on Google Colab.</div>
+      <div class="p-notes">"These screenshots are taken directly from my notebook, TrustCheck_Sanam_Revision_v2.ipynb. On the left is the Evidence NLI output — you can see DeBERTa scoring the Delhi and Mumbai claims in Section D of the notebook. On the right is the SelfCheck failure — Qwen3 generating 'Mumbai' six times in a row. The bottom screenshot shows the final AUROC comparison from Section L6 — Evidence NLI gets 0.806, SelfCheck 1.7B gets 0.399. The full pipeline runs end-to-end: input a question, get the knowledge paragraph, write the claim, score with DeBERTa for Evidence NLI, then sample with Qwen3 and score consistency with SelfCheck. The notebook is fully runnable on Google Colab."</div>
     </div>
 
     <div class="p-slide">
@@ -776,13 +766,7 @@
         <div class="p-metric"><div class="p-metric-val c-good">0.727</div><div class="p-metric-lbl">F1 Score</div></div>
       </div>
       <div class="p-insight" style="margin-top:1.5rem;"><strong>Confusion Matrix:</strong> TN=25 · FP=5 · FN=10 · TP=20 &nbsp;&nbsp; The 10 false negatives (missed hallucinations) are the primary target for improvement through atomic decomposition.</div>
-      <div class="p-notes"><ul>
-        <li>AUROC 0.806 means DeBERTa can correctly rank correct answers above hallucinated ones 80% of the time — significantly better than random which would be 0.5.</li>
-        <li>Accuracy 75% means 45 out of 60 claims were classified correctly.</li>
-        <li>The confusion matrix: TN=25 means 25 hallucinated claims correctly flagged. TP=20 means 20 correct claims passed. FN=10 means 10 hallucinated claims were missed — these are our biggest weakness.</li>
-        <li>The 10 missed cases (FN=10) are mostly because the knowledge paragraph wasn't detailed enough to contradict the hallucinated claim — the model said "neutral" instead of "contradiction."</li>
-        <li>This directly motivates the atomic decomposition approach — breaking claims into smaller pieces makes it easier for NLI to find the specific contradiction.</li>
-      </ul></div>
+      <div class="p-notes">"Looking at the Evidence NLI results — the AUROC is 0.806. This means DeBERTa correctly ranks correct answers above hallucinated ones 80% of the time. Random would be 0.5, so 0.806 is a strong result for a zero-shot method. Accuracy is 75%, meaning 45 out of 60 claims were classified correctly. The confusion matrix shows TN=25 — 25 hallucinated claims correctly flagged as unsupported. FN=10 — these are 10 hallucinated claims that were missed. The model said 'neutral' instead of 'contradiction' because the knowledge paragraph wasn't specific enough to directly contradict the claim. This is the main weakness I want to fix in Project Lab 2 by using atomic decomposition — breaking each claim into smaller pieces so NLI can pinpoint the exact wrong fact."</div>
     </div>
 
     <div class="p-slide">
@@ -800,13 +784,7 @@
         </table>
       </div>
       <div class="p-insight">Qwen3-1.7B hallucinated on <strong style="color:var(--danger)">88% of questions</strong> — always consistently. AUROC 0.488 = worse than random. Qwen3-4B (0.615) shows more uncertainty and partially recovers. SelfCheck conflates <em>consistency</em> with <em>factual correctness</em>.</div>
-      <div class="p-notes"><ul>
-        <li>The key finding: SelfCheck only works if the model is uncertain when it's wrong. But Qwen3-1.7B is very small and confidently repeats wrong answers. It said "Mumbai" in all 5 samples for the Oberoi question — consistently wrong.</li>
-        <li>SelfCheck sees that the correct answer "Delhi" is inconsistent with the 5 samples — so it flags Delhi as hallucinated. The actual hallucination "Mumbai" looks consistent — so it passes. The whole method is flipped.</li>
-        <li>AUROC 0.488 is worse than random (0.5) — the method is actively harmful on small models that hallucinate confidently.</li>
-        <li>Qwen3-4B is a bigger model — it got 0.615, which is better. It showed more uncertainty and self-corrected sometimes. But it's still far below Evidence NLI's 0.806.</li>
-        <li>Conclusion: SelfCheck requires a large, well-calibrated model. It fails on small models. Evidence NLI is more reliable because it doesn't depend on the model's self-knowledge.</li>
-      </ul></div>
+      <div class="p-notes">"This slide shows the most important finding of the project. The title says Consistency is not equal to Correctness — and this is the core problem with SelfCheck on small models. Qwen3-1.7B hallucinated on 88% of questions — and it did it consistently every time. So SelfCheck measured consistency perfectly, but that consistency was wrong. The AUROC for SelfCheck 1.7B is 0.488 — that is worse than random. It's actively harmful. I then tried Qwen3-4B, which is a bigger model. It got 0.615 — better, because a larger model sometimes corrects itself and shows uncertainty. But it's still far below Evidence NLI at 0.806. The conclusion is: SelfCheck requires a large, well-calibrated model that is uncertain when it's wrong. For small models, Evidence NLI is far more reliable because it checks against external knowledge and doesn't depend on the model knowing its own mistakes."</div>
     </div>
 
     <div class="p-slide">
@@ -830,13 +808,7 @@
           <p>Imprecise claim writing caused the failure — mixing two facts from different knowledge sentences.</p>
         </div>
       </div>
-      <div class="p-notes"><ul>
-        <li>I manually reviewed all 15 failure cases and grouped them into 3 types.</li>
-        <li>Category 1 — 5 cases: NLI says "neutral" for the correct answer. This happens when the knowledge paragraph doesn't directly mention the fact, needs multi-step reasoning, or uses a different name. Example: "Sulla" vs "Lucius Cornelius Sulla Felix."</li>
-        <li>Category 2 — 9 cases: NLI says "entailment" for the hallucinated answer. This is the most common failure. Sometimes HaluEval has noisy labels — the "hallucinated" answer is actually partially correct. Other times, the hallucinated claim uses words that also appear in the knowledge paragraph and the model gets confused.</li>
-        <li>Category 3 — 3 cases: I wrote the claim poorly — mixing facts from two different sentences. This is a data quality issue, not a model issue.</li>
-        <li>The main fix for Category 1 and 2 is atomic claim decomposition — split each claim into individual facts so NLI can target each one precisely.</li>
-      </ul></div>
+      <div class="p-notes">"I manually reviewed all 15 cases where Evidence NLI got the wrong answer and grouped them into three categories. Category 1 — 5 cases — where NLI says 'neutral' for the correct answer. This happens when the knowledge paragraph is too short or indirect. For example, one question was about the Roman general Sulla, but the knowledge paragraph used his full name 'Lucius Cornelius Sulla Felix' and I wrote the claim with just 'Sulla' — NLI couldn't match them. Category 2 — 9 cases — this is the most common failure, where NLI says 'entailment' for the hallucinated answer. Sometimes this is label noise — the hallucinated answer is actually partially correct, so HaluEval's label is wrong. Other times the hallucinated claim uses words that also appear in the knowledge paragraph and the model gets confused. Category 3 — 3 cases — these are my own mistakes in claim writing, where I mixed facts from two different sentences. That's a data quality issue, not a model issue."</div>
     </div>
 
     <div class="p-slide">
@@ -854,12 +826,7 @@
           <p>Combine Evidence NLI + SelfCheck with learned weights. High knowledge coverage → weight NLI higher. Missing knowledge → fall back to SelfCheck. Key challenge: estimating coverage automatically.</p>
         </div>
       </div>
-      <div class="p-notes"><ul>
-        <li>Direction 1 — Atomic decomposition: instead of scoring "The Oberoi Group, founded by Rai Bahadur Mohan Singh Oberoi, has its head office in Delhi" as one claim, split it into 3 individual facts. Each fact is scored separately. This reduces noise and catches multi-fact failures.</li>
-        <li>Direction 2 — Ensemble: Evidence NLI and SelfCheck fail in different situations. NLI fails when knowledge is missing or incomplete. SelfCheck fails when the model hallucinates confidently. If we combine them with the right weights, we cover both failure modes.</li>
-        <li>The challenge for the ensemble: we need to know automatically whether the knowledge paragraph is reliable for the given question. That's what I plan to work on in Project Lab 2.</li>
-        <li>Both directions have already been prototyped in the notebook and described in the report — Project Lab 2 will implement and evaluate them properly on a larger dataset.</li>
-      </ul></div>
+      <div class="p-notes">"For Project Lab 2, I have two main directions. Direction 1 is atomic claim decomposition. The idea is that instead of scoring a whole sentence like 'The Oberoi Group, founded in 1934, has its head office in Delhi' as one claim, I split it into individual facts — fact 1: Oberoi Group was founded in 1934. Fact 2: Oberoi Group has its head office in Delhi. Each atomic claim is scored separately by DeBERTa. This way if only one part is wrong, NLI can target exactly that wrong fact instead of averaging across the whole sentence. Direction 2 is a calibrated ensemble. Evidence NLI and SelfCheck fail in different situations — NLI fails when knowledge is missing or too vague, SelfCheck fails when the model hallucinates confidently. If I combine them with learned weights, I cover both failure modes. When knowledge is available and reliable, weight NLI higher. When knowledge is missing, fall back to SelfCheck. The challenge is automatically estimating whether the knowledge paragraph is reliable for a given question — that's the research problem for next semester."</div>
     </div>
 
     <div class="p-slide">
@@ -871,13 +838,7 @@
         <div class="p-card"><div class="p-card-num">✓ Delivered</div><h3>SelfCheckNLI Pipeline</h3><p>Exposes the core consistency vs. correctness failure mode — a fundamental insight for self-consistency methods.</p></div>
         <div class="p-card"><div class="p-card-num">✓ Delivered</div><h3>Failure Analysis</h3><p>15 cases across 3 categories — directly motivates atomic decomposition and ensemble research directions.</p></div>
       </div>
-      <div class="p-notes"><ul>
-        <li>To summarize: I built a hallucination detection system called TrustCheck and evaluated two methods on a manually annotated 60-claim dataset from HaluEval.</li>
-        <li>Evidence NLI with DeBERTa achieved AUROC 0.806 — solid performance with zero fine-tuning on this task. This is the stronger method.</li>
-        <li>SelfCheckNLI with Qwen3-1.7B got AUROC 0.488 — worse than random — because the model hallucinated consistently. The 4B model improved to 0.615 but still falls short.</li>
-        <li>The key insight: consistency does not equal correctness. SelfCheck is only useful with large, calibrated models. For small models, Evidence NLI is far more reliable.</li>
-        <li>Project Lab 2 will continue this — with atomic decomposition, a larger dataset, and an ensemble combining both methods. The goal is a published research paper.</li>
-      </ul></div>
+      <div class="p-notes">"To conclude — in this project I built TrustCheck, a hallucination detection system, and evaluated it on a 60-claim pilot dataset I manually annotated from HaluEval. I tested two methods. Evidence NLI with DeBERTa-v3 achieved AUROC 0.806 — solid zero-shot performance, no fine-tuning required. SelfCheckNLI with Qwen3-1.7B got AUROC 0.488 — worse than random — because the model hallucinated consistently and SelfCheck measured that consistency as confidence. The key scientific finding is that consistency does not equal correctness. SelfCheck is only useful with large, calibrated models. I also delivered a 15-case failure analysis grouped into three categories, which directly motivates the next steps. Project Lab 2 will implement atomic claim decomposition, expand to a larger dataset, and build the calibrated ensemble — with the goal of a research publication. Thank you."</div>
     </div>
 
   </div>
