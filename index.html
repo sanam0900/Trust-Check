@@ -719,29 +719,21 @@
       <div class="p-eyebrow">Live Demo · 1 min</div>
       <h2 class="p-h2">TrustCheck<br>in Action</h2>
       <p class="p-sub">The full pipeline running end-to-end — input a question, retrieve knowledge, score with Evidence NLI, sample with Qwen3, score with SelfCheck.</p>
-      <div class="p-cards" style="grid-template-columns:repeat(2,1fr); margin-top:1.5rem;">
-        <div class="p-card">
-          <div class="p-card-num">Step 1</div>
-          <h3>Input Question</h3>
-          <p>"The Oberoi family is part of a hotel company that has a head office in what city?"</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem;">
+        <div>
+          <div class="p-card-num" style="margin-bottom:0.5rem;">Evidence NLI — DeBERTa live output</div>
+          <img src="delhi.png" alt="Evidence NLI Delhi Mumbai result" style="width:100%; border-radius:8px; border:1px solid var(--border);">
         </div>
-        <div class="p-card">
-          <div class="p-card-num">Step 2</div>
-          <h3>Retrieve Knowledge</h3>
-          <p>HaluEval paragraph: "The Oberoi Group is a hotel company with its head office in <strong style="color:var(--accent)">Delhi</strong>."</p>
-        </div>
-        <div class="p-card">
-          <div class="p-card-num">Step 3</div>
-          <h3>Evidence NLI Score</h3>
-          <p>DeBERTa-v3 scores the claim against the paragraph.<br>Correct claim → Entailment (0.002 unsupported).<br>Hallucinated claim → Contradiction (1.000 unsupported).</p>
-        </div>
-        <div class="p-card">
-          <div class="p-card-num">Step 4</div>
-          <h3>SelfCheck Score</h3>
-          <p>Qwen3 sampled 5× — all say "Mumbai". Correct "Delhi" claim flagged as inconsistent (0.999). Limitation exposed: consistency ≠ correctness.</p>
+        <div>
+          <div class="p-card-num" style="margin-bottom:0.5rem;">SelfCheck failure — Qwen says Mumbai 6×</div>
+          <img src="mumbai.png" alt="Qwen saying Mumbai 5 times" style="width:100%; border-radius:8px; border:1px solid var(--border);">
         </div>
       </div>
-      <div class="p-insight" style="margin-top:1rem;">Demo notebook: <strong style="color:var(--accent)">TrustCheck_Sanam_Revision_v2.ipynb</strong> · Section L — runnable end-to-end on Google Colab.</div>
+      <div style="margin-top:1rem;">
+        <div class="p-card-num" style="margin-bottom:0.5rem;">Final results — Evidence NLI vs SelfCheckNLI</div>
+        <img src="results.png" alt="AUROC comparison results" style="width:100%; border-radius:8px; border:1px solid var(--border);">
+      </div>
+      <div class="p-insight" style="margin-top:1rem;">Demo notebook: <strong style="color:var(--accent)">TrustCheck_Sanam_Revision_v2.ipynb</strong> · Section D &amp; M — runnable on Google Colab.</div>
     </div>
 
     <div class="p-slide">
