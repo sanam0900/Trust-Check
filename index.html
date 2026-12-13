@@ -755,29 +755,26 @@
 
     <div class="p-slide">
       <div class="p-eyebrow">Live Demo · 1 min</div>
-      <h2 class="p-h2">TrustCheck<br>in Action</h2>
-      <p class="p-sub">The full pipeline running end-to-end — input a question, retrieve knowledge, score with Evidence NLI, sample with Qwen3, score with SelfCheck.</p>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem;">
+      <h2 class="p-h2">TrustCheck in Action</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; margin-top:0.8rem;">
         <div>
-          <div class="p-card-num" style="margin-bottom:0.5rem;">Evidence NLI — DeBERTa live output</div>
+          <div class="p-card-num" style="margin-bottom:0.3rem;">Evidence NLI — Section D</div>
           <img src="delhi.png" alt="Evidence NLI Delhi Mumbai result" style="width:100%; border-radius:8px; border:1px solid var(--border);">
         </div>
         <div>
-          <div class="p-card-num" style="margin-bottom:0.5rem;">SelfCheck failure — Qwen says Mumbai 6×</div>
+          <div class="p-card-num" style="margin-bottom:0.3rem;">SelfCheck failure — Qwen says Mumbai 6×</div>
           <img src="mumbai.png" alt="Qwen saying Mumbai 5 times" style="width:100%; border-radius:8px; border:1px solid var(--border);">
         </div>
       </div>
-      <div style="margin-top:1rem;">
-        <div class="p-card-num" style="margin-bottom:0.5rem;">Final results — Evidence NLI AUROC 0.813 vs SelfCheckNLI AUROC 0.399</div>
+      <div style="margin-top:0.7rem;">
+        <div class="p-card-num" style="margin-bottom:0.3rem;">Final results — Evidence NLI AUROC 0.806 vs SelfCheckNLI AUROC 0.399 — Section L6</div>
         <img src="l6_results.png" alt="AUROC comparison results" style="width:100%; border-radius:8px; border:1px solid var(--border);">
       </div>
-      <div class="p-insight" style="margin-top:1rem;">Demo notebook: <strong style="color:var(--accent)">TrustCheck_Sanam_Revision_v2.ipynb</strong> · Section D &amp; M — runnable on Google Colab.</div>
-      <div class="p-notes"><ul>
-        <li>Top-left screenshot (Section D): DeBERTa NLI scores — Delhi gets entailment 0.998, Mumbai gets contradiction 0.999</li>
-        <li>Top-right screenshot (Section M3): Qwen3 saying "Mumbai" 6 times — consistently wrong</li>
-        <li>Bottom screenshot (Section L6): final AUROC comparison — Evidence NLI 0.806 vs SelfCheck 1.7B 0.399</li>
-        <li>Full pipeline: question → knowledge paragraph → claim → DeBERTa score + Qwen3 samples → SelfCheck score</li>
-        <li>Notebook is TrustCheck_Sanam_Revision_v2.ipynb — fully runnable on Google Colab</li>
+      <div class="p-notes" style="margin-top:0.7rem;"><ul>
+        <li>Top-left (Section D): DeBERTa scores — Delhi entailment 0.998 ✓, Mumbai contradiction 0.999 ✓</li>
+        <li>Top-right (Section M3): Qwen3 says "Mumbai" 6 times — consistently wrong, SelfCheck misled</li>
+        <li>Bottom (Section L6): Evidence NLI AUROC 0.806 vs SelfCheck 1.7B AUROC 0.399</li>
+        <li>Notebook: TrustCheck_Sanam_Revision_v2.ipynb — runnable on Google Colab</li>
       </ul></div>
     </div>
 
