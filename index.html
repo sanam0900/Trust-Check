@@ -413,7 +413,7 @@
       font-size: 0.88rem; color: var(--muted2); line-height: 1.85; font-weight: 300;
       position: relative;
     }
-    .p-notes::before { content:'📋 Say:'; position:absolute; top:-0.65rem; left:1rem; background:var(--bg); padding:0 0.4rem; font-size:0.72rem; color:rgba(165,180,252,0.7); letter-spacing:0.5px; }
+    .p-notes::before { content:''; }
     .p-notes ul { margin: 0.4rem 0 0 1.1rem; padding: 0; }
     .p-notes ul li { margin-bottom: 0.4rem; }
     .p-arrow {
@@ -840,10 +840,10 @@
         </div>
       </div>
       <div class="p-notes"><ul>
-        <li>5 cases — Neutral on correct: knowledge too indirect, multi-step reasoning, or name alias mismatch ("Sulla" vs full name)</li>
-        <li>9 cases — Entailment on hallucinated: label noise in HaluEval, or hallucinated claim reuses words from knowledge</li>
-        <li>3 cases — My claim writing mixed two facts from different sentences — data quality issue, not model issue</li>
-        <li>Fix for cat. 1 & 2: atomic decomposition — split claim into one fact per sentence before NLI scoring</li>
+        <li>5 cases — NLI missed the correct answer: knowledge paragraph was too vague, or used a different name (e.g. "Sulla" vs full name "Lucius Cornelius Sulla Felix")</li>
+        <li>9 cases — NLI wrongly accepted the hallucinated answer: the fake claim used similar words as the knowledge, so NLI got confused</li>
+        <li>3 cases — my own mistake when writing the claim: I mixed two facts from different sentences into one claim</li>
+        <li>Fix: break each claim into one fact at a time (atomic decomposition) → NLI scores each fact separately → less confusion</li>
       </ul></div>
     </div>
 
